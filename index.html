@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habibi Petit | Banquetería</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fafafa;
+    color: #333;
+}
+
+/* HEADER */
+
+header {
+    background: #111;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+/* CARRUSEL PRO */
+.carrusel {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+}
+
+.carrusel-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.6s ease-in-out;
+}
+
+.carrusel-track img {
+    min-width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* BOTONES */
+.carrusel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    font-size: 28px;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+/* DESCRIPCIÓN */
+.descripcion {
+    padding: 80px 20px;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.descripcion img {
+    width: 400px;
+    border-radius: 15px;
+}
+
+.descripcion div {
+    max-width: 500px;
+}
+
+/* PLANES */
+.planes {
+    padding: 60px 20px;
+    text-align: center;
+    background: #f2f2f2;
+}
+
+.planes-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.plan-card {
+    width: 250px;
+    padding: 30px;
+    border-radius: 15px;
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+.plan-card:hover {
+    transform: translateY(-10px);
+}
+
+.plata { background: #9e9e9e; }
+.oro { background: #d4af37; }
+.diamante { background: #00bcd4; }
+.premium { background: #6a1b9a; }
+
+footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 768px) {
+    .descripcion {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Habibi Petit</h1>
+    <p>Experiencias gastronómicas para tus eventos</p>
+</header>
+
+<!-- CARRUSEL -->
+<section class="carrusel">
+    <div class="carrusel-track">
+        <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1600&q=80">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1600&q=80">
+        <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=1600&q=80">
+    </div>
+
+    <button class="carrusel-btn prev" onclick="moverCarrusel(-1)">❮</button>
+    <button class="carrusel-btn next" onclick="moverCarrusel(1)">❯</button>
+</section>
+
+<!-- DESCRIPCIÓN -->
+<section class="descripcion">
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80">
+    <div>
+        <h2>Sobre Nosotros</h2>
+        <p>
+            En Habibi Petit ofrecemos servicios de banquetería para eventos
+            familiares y corporativos. Combinamos elegancia, sabor y
+            presentación premium para crear experiencias inolvidables.
+        </p>
+    </div>
+</section>
+
+<!-- PLANES -->
+<section class="planes">
+    <h2>Nuestros Planes</h2>
+
+    <div class="planes-container">
+       <a href="plan-5.html" class="plan-card plata">
+            <h3>5 Personas</h3>
+            <p>Plata • Oro • Diamante</p>
+        </a>
+
+        <a href="#" class="plan-card oro">
+            <h3>10 Personas</h3>
+            <p>Plata • Oro • Diamante</p>
+        </a>
+
+        <a href="#" class="plan-card diamante">
+            <h3>15 Personas</h3>
+            <p>Plata • Oro • Diamante</p>
+        </a>
+
+        <a href="#" class="plan-card premium">
+            <h3>20 Personas</h3>
+            <p>Plata • Oro • Diamante</p>
+        </a>
+    </div>
+</section>
+
+<footer>
+    © 2026 Habibi Petit
+</footer>
+
+<script>
+let indiceActual = 0;
+const track = document.querySelector('.carrusel-track');
+const imagenes = document.querySelectorAll('.carrusel-track img');
+const totalImagenes = imagenes.length;
+
+function moverCarrusel(direccion) {
+    indiceActual += direccion;
+
+    if (indiceActual >= totalImagenes) {
+        indiceActual = 0;
+    } else if (indiceActual < 0) {
+        indiceActual = totalImagenes - 1;
+    }
+
+    track.style.transform = `translateX(-${indiceActual * 100}%)`;
+}
+
+setInterval(() => {
+    moverCarrusel(1);
+}, 5000);
+</script>
+
+</body>
+</html>
